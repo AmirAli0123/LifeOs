@@ -407,7 +407,7 @@ function saveTask() {
 
             {(activePage === "Dashboard" ||
               activePage === "My Tasks") && (
-              <button className="primary-button" onClick={addTask}>
+              <button className="primary-button" onClick={() => addTask()}>
                 <Plus size={18} />
                 Add new task
               </button>
@@ -723,6 +723,13 @@ function saveTask() {
                 </div>
               </section>
 
+              <footer className="footer">
+                <span>LifeOS © 2026</span>
+                <span>One system. Your entire life.</span>
+                <span>
+                  Made with <span className="heart">♥</span> for better days.
+                </span>
+              </footer>
             </>
           )}
 
@@ -822,11 +829,6 @@ function saveTask() {
 
           {/* SETTINGS */}
           {activePage === "Settings" && <SettingsPage />}
-
-          <footer className="footer site-footer">
-            <span>LifeOS © 2026</span>
-            <span>Made by AmirAli</span>
-          </footer>
         </div>
       </main>
 
