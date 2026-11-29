@@ -1,0 +1,551 @@
+/* LifeOS global typography, RTL layout and polished light theme */
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'Inter', 'Vazirmatn', sans-serif;
+  --ui-bg: #0b0c15;
+  --ui-surface: #141522;
+  --ui-surface-2: #1b1a2a;
+  --ui-text: #eeeaf8;
+  --ui-muted: #89869b;
+  --ui-border: #2b293b;
+  --ui-accent: #a78bfa;
+  --ui-icon: #aaa4bb;
+}
+html[lang="fa"], html[lang="fa"] body,
+html[lang="fa"] button, html[lang="fa"] input,
+html[lang="fa"] textarea, html[lang="fa"] select {
+  font-family: 'Vazirmatn', Tahoma, sans-serif !important;
+  letter-spacing: 0 !important;
+}
+html[lang="fa"] .brand,
+html[lang="fa"] .nav-label,
+html[lang="fa"] .date-label {
+  letter-spacing: 0 !important;
+}
+html[lang="fa"] .app-shell {
+  direction: rtl;
+}
+html[lang="fa"] .sidebar {
+  text-align: right;
+  border-right: 0;
+  border-left: 1px solid var(--ui-border);
+}
+html[lang="fa"] .workspace,
+html[lang="fa"] .nav-item,
+html[lang="fa"] .profile {
+  direction: rtl;
+  text-align: right;
+}
+html[lang="fa"] .workspace-info,
+html[lang="fa"] .profile-info {
+  text-align: right;
+}
+html[lang="fa"] .nav-label {
+  text-align: right;
+}
+html[lang="fa"] .nav-item {
+  justify-content: flex-start;
+}
+html[lang="fa"] .nav-item .nav-count {
+  margin-right: auto;
+  margin-left: 0;
+}
+html[lang="fa"] .sidebar-bottom {
+  text-align: right;
+}
+html[lang="fa"] .upgrade-card {
+  text-align: right;
+}
+html[lang="fa"] .main-content,
+html[lang="fa"] .page-content {
+  direction: rtl;
+  text-align: right;
+}
+html[lang="fa"] .topbar,
+html[lang="fa"] .topbar-actions,
+html[lang="fa"] .welcome-row,
+html[lang="fa"] .panel-heading,
+html[lang="fa"] .stat-top,
+html[lang="fa"] .stat-foot,
+html[lang="fa"] .task-row {
+  direction: rtl;
+}
+html[lang="fa"] .breadcrumb {
+  direction: rtl;
+}
+html[lang="fa"] .search-box {
+  direction: rtl;
+}
+html[lang="fa"] .search-box input {
+  text-align: right;
+}
+html[lang="fa"] .task-details,
+html[lang="fa"] .task-details span {
+  text-align: right;
+}
+html[lang="fa"] .settings-page {
+  font-family: 'Vazirmatn', Tahoma, sans-serif;
+}
+html[lang="fa"] .calendar-page,
+html[lang="fa"] .calendar-page button,
+html[lang="fa"] .calendar-page input {
+  font-family: 'Vazirmatn', Tahoma, sans-serif;
+}
+
+/* Better contrast and consistent icon colors in light mode */
+html[data-theme="light"] {
+  color-scheme: light;
+  --ui-bg: #f4f3f9;
+  --ui-surface: #ffffff;
+  --ui-surface-2: #f7f5fb;
+  --ui-text: #28243a;
+  --ui-muted: #777387;
+  --ui-border: #e5e1ed;
+  --ui-accent: #7652b5;
+  --ui-icon: #716887;
+}
+html[data-theme="light"] body {
+  color: var(--ui-text) !important;
+  background: radial-gradient(ellipse at 12% 0%, #eee8fb 0, transparent 35%), #f4f3f9 !important;
+}
+html[data-theme="light"] .app-shell,
+html[data-theme="light"] .main-content {
+  color: var(--ui-text) !important;
+  background: transparent !important;
+}
+html[data-theme="light"] .sidebar {
+  color: var(--ui-text) !important;
+  background: rgba(255,255,255,.94) !important;
+  border-color: var(--ui-border) !important;
+  box-shadow: 8px 0 32px rgba(48,35,78,.035);
+}
+html[data-theme="light"] .topbar {
+  color: var(--ui-text) !important;
+  background: rgba(255,255,255,.82) !important;
+  border-color: var(--ui-border) !important;
+  backdrop-filter: blur(18px);
+}
+html[data-theme="light"] .brand,
+html[data-theme="light"] .brand > span,
+html[data-theme="light"] .workspace-info strong,
+html[data-theme="light"] .profile-info strong,
+html[data-theme="light"] .welcome-row h1,
+html[data-theme="light"] .breadcrumb strong,
+html[data-theme="light"] .panel-heading h2,
+html[data-theme="light"] .panel h2,
+html[data-theme="light"] .task-details strong,
+html[data-theme="light"] .project-card h3,
+html[data-theme="light"] .stat-number,
+html[data-theme="light"] .settings-intro h1,
+html[data-theme="light"] .settings-section-heading h2 {
+  color: #29243d !important;
+}
+html[data-theme="light"] .workspace-info span,
+html[data-theme="light"] .profile-info span,
+html[data-theme="light"] .nav-label,
+html[data-theme="light"] .breadcrumb,
+html[data-theme="light"] .subtitle,
+html[data-theme="light"] .panel p,
+html[data-theme="light"] .task-details span,
+html[data-theme="light"] .stat-foot,
+html[data-theme="light"] .settings-intro p,
+html[data-theme="light"] .settings-section-heading p {
+  color: #807b91 !important;
+}
+html[data-theme="light"] .nav-item {
+  color: #777187 !important;
+}
+html[data-theme="light"] .nav-item:hover {
+  color: #67499f !important;
+  background: #f3effa !important;
+}
+html[data-theme="light"] .nav-item.active {
+  color: #62429d !important;
+  background: linear-gradient(100deg,#eee7fb,#f6f2fc) !important;
+  box-shadow: inset 3px 0 0 #8e6bc9;
+}
+html[lang="fa"][data-theme="light"] .nav-item.active {
+  box-shadow: inset -3px 0 0 #8e6bc9;
+}
+html[data-theme="light"] .panel,
+html[data-theme="light"] .stat-card,
+html[data-theme="light"] .project-card,
+html[data-theme="light"] .settings-card {
+  color: var(--ui-text) !important;
+  background: rgba(255,255,255,.94) !important;
+  border-color: var(--ui-border) !important;
+  box-shadow: 0 9px 28px rgba(47,35,76,.055) !important;
+}
+html[data-theme="light"] .search-box,
+html[data-theme="light"] .icon-button,
+html[data-theme="light"] .more-button,
+html[data-theme="light"] .task-filters button,
+html[data-theme="light"] .calendar-icon-button,
+html[data-theme="light"] .calendar-today-button,
+html[data-theme="light"] .calendar-mode-switch {
+  color: #716887 !important;
+  background: #f7f5fb !important;
+  border-color: #e7e2ef !important;
+}
+html[data-theme="light"] .search-box input {
+  color: #29243d !important;
+}
+html[data-theme="light"] .search-box input::placeholder {
+  color: #aaa4b5 !important;
+}
+html[data-theme="light"] .task-filters button.filter-active {
+  color: #67499f !important;
+  background: #eee7fa !important;
+}
+html[data-theme="light"] .task-row {
+  border-color: #efedf4 !important;
+}
+html[data-theme="light"] .task-check {
+  color: #8062b5 !important;
+}
+html[data-theme="light"] .muted-icon,
+html[data-theme="light"] .sidebar svg,
+html[data-theme="light"] .topbar svg,
+html[data-theme="light"] .panel svg,
+html[data-theme="light"] .stat-card svg,
+html[data-theme="light"] .settings-page svg {
+  color: inherit;
+}
+html[data-theme="light"] .nav-item svg,
+html[data-theme="light"] .workspace > svg,
+html[data-theme="light"] .profile > svg,
+html[data-theme="light"] .icon-button svg,
+html[data-theme="light"] .search-box > svg {
+  color: #7b7191 !important;
+  stroke: currentColor !important;
+}
+html[data-theme="light"] .brand-icon {
+  color: #fff !important;
+  background: linear-gradient(135deg,#9472d5,#6e4bb0) !important;
+  box-shadow: 0 7px 18px #7956b833;
+}
+html[data-theme="light"] .workspace-avatar,
+html[data-theme="light"] .profile-avatar,
+html[data-theme="light"] .top-avatar {
+  color: #65469d !important;
+  background: #eee7fa !important;
+}
+html[data-theme="light"] .upgrade-card {
+  color: #51416f !important;
+  background: linear-gradient(135deg,#f1eafb,#e9e1f7) !important;
+  border-color: #e2d7f2 !important;
+}
+html[data-theme="light"] .upgrade-card strong { color: #46345f !important; }
+html[data-theme="light"] .upgrade-card p,
+html[data-theme="light"] .upgrade-card small { color: #796b8c !important; }
+html[data-theme="light"] .upgrade-icon { color: #805db5 !important; }
+html[data-theme="light"] .primary-button {
+  color: #fff !important;
+  background: linear-gradient(135deg,#8e6acb,#6f4eae) !important;
+  box-shadow: 0 8px 20px #7956b82b;
+}
+html[data-theme="light"] .progress-circle-inner {
+  background: #fff !important;
+}
+html[data-theme="light"] .motivation-box {
+  color: #705393 !important;
+  background: #f3eefb !important;
+}
+html[data-theme="light"] .task-modal,
+html[data-theme="light"] .task-modal-content {
+  color: #29243d !important;
+  background: #fff !important;
+  border-color: #e5e1ed !important;
+}
+html[data-theme="light"] button {
+  -webkit-tap-highlight-color: transparent;
+}
+html[data-theme="light"] button svg {
+  filter: none !important;
+}
+
+/* A softer, warmer light calendar */
+html[data-theme="light"] .calendar-main,
+html[data-theme="light"] .calendar-agenda {
+  background: linear-gradient(145deg,#fff,#fbfaff) !important;
+  border-color: #e6e0ef !important;
+  box-shadow: 0 12px 30px rgba(65,45,100,.055) !important;
+}
+html[data-theme="light"] .calendar-day {
+  color: #39334b !important;
+  background: linear-gradient(145deg,#fff,#faf8fd) !important;
+  border-color: #eee9f4 !important;
+}
+html[data-theme="light"] .calendar-day:hover {
+  background: #f5f0fc !important;
+  border-color: #c8b4e8 !important;
+}
+html[data-theme="light"] .calendar-day.selected {
+  color: #563b87 !important;
+  background: linear-gradient(145deg,#f0e8fc,#e9def9) !important;
+  border-color: #a88bd4 !important;
+}
+html[data-theme="light"] .calendar-day.is-today:not(.selected) {
+  border-color: #9b7bc9 !important;
+  background: #f8f4fd !important;
+}
+html[data-theme="light"] .calendar-weekday {
+  color: #827891 !important;
+}
+html[data-theme="light"] .calendar-month-title,
+html[data-theme="light"] .agenda-heading h3,
+html[data-theme="light"] .agenda-summary strong,
+html[data-theme="light"] .agenda-task-content strong {
+  color: #302a43 !important;
+}
+html[data-theme="light"] .agenda-summary {
+  background: #f7f3fc !important;
+  border-color: #ece5f5 !important;
+}
+html[data-theme="light"] .agenda-task {
+  border-color: #eee9f3 !important;
+}
+html[data-theme="light"] .calendar-event-form {
+  color: #302a43 !important;
+  background: #fff !important;
+  border-color: #e8e2ef !important;
+}
+html[data-theme="light"] .calendar-event-form input,
+html[data-theme="light"] .calendar-event-form select {
+  color: #302a43 !important;
+  background: #faf8fd !important;
+  border-color: #e7e1ef !important;
+}
+html[data-theme="light"] .calendar-day .calendar-event-label {
+  color: #72539c !important;
+}
+html[data-theme="light"] .calendar-day.is-holiday .calendar-event-label {
+  color: #bd6577 !important;
+}
+html[data-theme="light"] .calendar-legend {
+  color: #81788f !important;
+}
+@media (max-width: 760px) {
+  html[lang="fa"] .app-shell { direction: rtl; }
+  html[lang="fa"] .sidebar {
+    right: auto;
+    left: 0;
+    border-left: 1px solid var(--ui-border);
+    border-right: 0;
+  }
+}
+
+
+/* =========================================================
+   LifeOS final layout + light-theme consistency pass
+   ========================================================= */
+
+/* Keep all UI colors predictable in the light theme. */
+html[data-theme="light"] {
+  --ui-bg: #f5f3fa;
+  --ui-surface: #ffffff;
+  --ui-surface-2: #f8f6fc;
+  --ui-text: #302a40;
+  --ui-muted: #777187;
+  --ui-border: #e7e2ef;
+  --ui-accent: #7653b5;
+  --ui-icon: #756b89;
+}
+
+html[data-theme="light"] .app-shell,
+html[data-theme="light"] .main-content,
+html[data-theme="light"] .page-content {
+  color: var(--ui-text);
+}
+
+html[data-theme="light"] .app-shell button,
+html[data-theme="light"] .app-shell [role="button"],
+html[data-theme="light"] .app-shell input,
+html[data-theme="light"] .app-shell textarea,
+html[data-theme="light"] .app-shell select {
+  color: inherit;
+}
+
+html[data-theme="light"] .app-shell svg {
+  color: currentColor;
+  stroke: currentColor;
+}
+
+html[data-theme="light"] .app-shell button svg {
+  color: inherit;
+  stroke: currentColor;
+}
+
+html[data-theme="light"] .muted-icon,
+html[data-theme="light"] .icon-button,
+html[data-theme="light"] .more-button,
+html[data-theme="light"] .mobile-menu,
+html[data-theme="light"] .mobile-close {
+  color: #756b89 !important;
+}
+
+html[data-theme="light"] .stat-icon svg,
+html[data-theme="light"] .project-symbol svg,
+html[data-theme="light"] .brand-icon svg,
+html[data-theme="light"] .workspace-avatar svg,
+html[data-theme="light"] .profile-avatar svg {
+  color: inherit !important;
+  stroke: currentColor !important;
+}
+
+html[data-theme="light"] .stat-icon.purple,
+html[data-theme="light"] .project-symbol.violet-symbol {
+  color: #7653b5 !important;
+  background: #eee8f8 !important;
+}
+html[data-theme="light"] .stat-icon.green,
+html[data-theme="light"] .project-symbol.green-symbol {
+  color: #27845e !important;
+  background: #e5f4ec !important;
+}
+html[data-theme="light"] .stat-icon.blue,
+html[data-theme="light"] .project-symbol.blue-symbol {
+  color: #3975ad !important;
+  background: #e7f0fa !important;
+}
+html[data-theme="light"] .stat-icon.orange {
+  color: #a66a2b !important;
+  background: #fbf0e3 !important;
+}
+
+html[data-theme="light"] .progress-circle {
+  background: conic-gradient(#8d6ac7 var(--progress), #e9e4f0 0) !important;
+}
+html[data-theme="light"] .progress-circle::before {
+  background: #fff !important;
+}
+html[data-theme="light"] .progress-legend strong {
+  color: #302a40 !important;
+}
+html[data-theme="light"] .bar,
+html[data-theme="light"] .upgrade-progress {
+  background: #e9e4f0 !important;
+}
+
+html[data-theme="light"] .task-filters button,
+html[data-theme="light"] .text-button,
+html[data-theme="light"] .view-all-button {
+  color: #72569f !important;
+}
+html[data-theme="light"] .task-filters button.filter-active {
+  color: #65469d !important;
+  background: #eee8f8 !important;
+}
+
+html[data-theme="light"] .footer,
+html[data-theme="light"] .site-footer {
+  color: #827b91 !important;
+  border-color: #e7e2ef !important;
+}
+
+/* Global Persian layout: move the entire application shell, not just its text. */
+html[lang="fa"] body {
+  direction: rtl;
+}
+html[lang="fa"] .app-shell {
+  direction: rtl;
+}
+html[lang="fa"] .sidebar {
+  left: auto !important;
+  right: 0 !important;
+  border-left: 1px solid var(--ui-border);
+  border-right: 0 !important;
+  text-align: right;
+}
+html[lang="fa"] .main-content {
+  margin-left: 0 !important;
+  margin-right: 252px !important;
+  direction: rtl;
+  text-align: right;
+}
+html[lang="fa"] .page-content,
+html[lang="fa"] .workspace-page,
+html[lang="fa"] .settings-page,
+html[lang="fa"] .calendar-page {
+  direction: rtl;
+  text-align: right;
+}
+html[lang="fa"] .brand,
+html[lang="fa"] .workspace,
+html[lang="fa"] .nav-item,
+html[lang="fa"] .profile,
+html[lang="fa"] .topbar,
+html[lang="fa"] .topbar-actions,
+html[lang="fa"] .welcome-row,
+html[lang="fa"] .panel-heading,
+html[lang="fa"] .stat-top,
+html[lang="fa"] .stat-foot,
+html[lang="fa"] .task-row,
+html[lang="fa"] .footer {
+  direction: rtl;
+}
+html[lang="fa"] .brand {
+  justify-content: flex-start;
+  text-align: right;
+}
+html[lang="fa"] .workspace-info,
+html[lang="fa"] .profile-info,
+html[lang="fa"] .nav-label,
+html[lang="fa"] .upgrade-card,
+html[lang="fa"] .breadcrumb,
+html[lang="fa"] .task-details,
+html[lang="fa"] .page-intro {
+  text-align: right;
+}
+html[lang="fa"] .nav-item {
+  justify-content: flex-start;
+  text-align: right;
+}
+html[lang="fa"] .nav-item .nav-count {
+  margin-left: 0;
+  margin-right: auto;
+}
+html[lang="fa"] .progress-legend strong {
+  margin-left: 0;
+  margin-right: auto;
+}
+html[lang="fa"] .search-box {
+  direction: rtl;
+}
+html[lang="fa"] .search-box input {
+  text-align: right;
+}
+html[lang="fa"] .site-footer {
+  direction: rtl;
+  justify-content: space-between;
+  text-align: right;
+}
+
+/* Mobile sidebar must slide in from the right in Persian. */
+@media (max-width: 1100px) {
+  html[lang="fa"] .main-content {
+    margin-right: 220px !important;
+  }
+}
+@media (max-width: 760px) {
+  html[lang="fa"] .sidebar {
+    left: auto !important;
+    right: 0 !important;
+    transform: translateX(100%);
+  }
+  html[lang="fa"] .sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+  html[lang="fa"] .main-content {
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+  }
+  html[lang="fa"] .mobile-close {
+    margin-left: 0;
+    margin-right: auto;
+  }
+  html[lang="fa"] .topbar {
+    direction: rtl;
+  }
+}
