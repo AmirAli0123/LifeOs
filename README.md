@@ -1,25 +1,32 @@
+<div align="center">
+
 # LifeOS
 
-A personal productivity dashboard for organizing tasks, projects, notes, and daily activity in one place.
+**A personal productivity workspace to plan tasks, organize projects, and understand your progress.**
 
-**Live demo:** https://amirali0123.github.io/LifeOs/  
-**Repository:** https://github.com/AmirAli0123/LifeOs
+[Live Demo](https://amirali0123.github.io/LifeOs/) · [Report a Bug](https://github.com/AmirAli0123/LifeOs/issues)
 
-> LifeOS is a client-side web application. User data is stored locally in the browser using Local Storage; it does not currently provide accounts, cloud synchronization, or a hosted backend.
+</div>
+
+## Dashboard preview
+
+![LifeOS dashboard preview](assets/lifeos-dashboard.png)
+
+## What is LifeOS?
+
+LifeOS is a personal productivity dashboard built with React, TypeScript, and Vite. It brings everyday planning into one interface, with task management, projects, notes, calendar views, analytics, and customizable preferences.
 
 ## Features
 
-- **Dashboard** — overview of daily tasks, productivity indicators, and recent activity.
-- **Tasks** — create, edit, complete, reopen, and delete tasks.
-- **Projects** — organize work into projects and track related tasks.
-- **Calendar** — view scheduled tasks by date.
-- **Notes** — create and manage personal notes.
-- **Analytics** — review task activity and completion trends.
-- **Preferences** — language, appearance, and other interface settings.
-- **Localization** — English and Persian interface support, including right-to-left layout.
-- **Local-first storage** — data remains in the current browser profile.
-
-Feature availability and behavior may evolve as the project develops. Focus-time and habit metrics should not be considered tracked unless explicitly implemented in a future release.
+- Dashboard overview and daily progress
+- Task creation, editing, completion, and deletion
+- Project organization
+- Calendar view
+- Personal notes
+- Productivity analytics
+- English and Persian interface support
+- Dark and light appearance options
+- Browser-based data storage with Local Storage
 
 ## Tech stack
 
@@ -29,41 +36,28 @@ Feature availability and behavior may evolve as the project develops. Focus-time
 - Lucide React
 - CSS
 
-## Getting started
+## Run locally
 
 ### Requirements
 
-- Node.js (use a current LTS release)
+- Node.js (current LTS recommended)
 - npm
 
-### Install
+### Setup
 
 ```bash
 git clone https://github.com/AmirAli0123/LifeOs.git
 cd LifeOs/frontend
 npm install
-```
-
-### Run locally
-
-```bash
 npm run dev
 ```
 
-Open the local URL printed by Vite (usually `http://localhost:5173/`).
+Open the local address printed by Vite (usually `http://localhost:5173/`).
 
-### Production build
+### Build
 
 ```bash
 npm run build
-```
-
-The build output is generated in `frontend/dist`.
-
-### Preview the production build
-
-```bash
-npm run preview
 ```
 
 ### Lint
@@ -74,51 +68,20 @@ npm run lint
 
 ## Deployment
 
-The project is configured for GitHub Pages at `/LifeOs/` through the Vite `base` setting. The GitHub Actions workflow in `.github/workflows/` builds the frontend and publishes the generated `frontend/dist` directory.
+LifeOS is configured for GitHub Pages. The Vite base path is `/LifeOs/`, and the repository includes a GitHub Actions workflow for deployment.
 
-Live site: https://amirali0123.github.io/LifeOs/
+**Live site:** https://amirali0123.github.io/LifeOs/
 
-## Data and privacy
+## Data storage and privacy
 
-LifeOS currently stores application data in the browser's Local Storage. This means:
+LifeOS currently stores its application data in the browser's Local Storage. Data is local to the browser profile and device where it was created. There is no account system, hosted database, or automatic cross-device synchronization at this time.
 
-- Data is specific to the browser and device where it was created.
-- Clearing browser site data can remove locally stored information.
-- Private browsing sessions may not retain data after the session ends.
-- There is currently no user account, remote database, or automatic cross-device sync.
-
-Export or backup functionality should be used where available before clearing browser data or changing devices.
-
-## Project structure
-
-```text
-LifeOs/
-├── .github/
-│   └── workflows/       # GitHub Actions deployment workflow
-└── frontend/
-    ├── public/          # Static public assets
-    ├── src/
-    │   ├── modules/     # Feature pages (analytics, calendar, notes, projects, settings)
-    │   ├── App.tsx      # Main application and dashboard
-    │   └── ...
-    ├── index.html
-    ├── package.json
-    ├── package-lock.json
-    └── vite.config.ts
-```
-
-## Roadmap
-
-- Improve validation and reliability of locally stored data.
-- Expand automated tests for core user flows.
-- Continue improving accessibility and responsive layouts.
-- Strengthen backup and restore workflows.
-- Evaluate optional synchronization only when a backend is introduced.
+Clearing browser site data may delete locally stored information. Keep a backup of important data using the application's backup/export features where available.
 
 ## Contributing
 
-Bug reports and suggestions are welcome through GitHub Issues. Please include clear reproduction steps, expected behavior, and screenshots where useful.
+Suggestions and bug reports are welcome through [GitHub Issues](https://github.com/AmirAli0123/LifeOs/issues). See [CONTRIBUTING.md](CONTRIBUTING.md) for development and contribution guidance.
 
 ## License
 
-No license has been selected for this repository yet. Until a license is added, the default copyright rules apply; do not assume the code is available for reuse or redistribution.
+A license has not yet been selected for this repository. Until a license is added, the default copyright rules apply.
