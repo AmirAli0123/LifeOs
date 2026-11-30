@@ -48,6 +48,7 @@ function applyPreferences(value: Preferences) {
   document.documentElement.dir = value.language === "fa" ? "rtl" : "ltr";
   document.documentElement.dataset.compact = String(value.compactMode);
   document.documentElement.dataset.reduceMotion = String(value.reduceMotion);
+  window.dispatchEvent(new Event("lifeos-language-change"));
 }
 
 function SettingRow({
@@ -73,19 +74,9 @@ function SettingRow({
   );
 }
 
-export default function SettingsPage({
-  language,
-  onLanguageChange,
-}: {
-  language: Language;
-  onLanguageChange: (language: Language) => void;
-}) {
-  const [preferences, setPreferences] = useState<Preferences>(() => ({ ...readPreferences(), language }));
+export default function SettingsPage() {
+  const [preferences, setPreferences] = useState<Preferences>(readPreferences);
   const [savedLabel, setSavedLabel] = useState(false);
-
-  useEffect(() => {
-    setPreferences((current) => current.language === language ? current : { ...current, language });
-  }, [language]);
 
   useEffect(() => {
     applyPreferences(preferences);
@@ -259,8 +250,8 @@ export default function SettingsPage({
           <div className="settings-divider" />
           <SettingRow icon={Languages} title={copy.language} description={copy.languageDesc}>
             <div className="settings-choice">
-              <button className={preferences.language === "en" ? "selected" : ""} onClick={() => onLanguageChange("en")}>{copy.english}</button>
-              <button className={preferences.language === "fa" ? "selected" : ""} onClick={() => onLanguageChange("fa")}>{copy.persian}</button>
+              <button className={preferences.language === "en" ? "selected" : ""} onClick={() => update("language", "en")}>{copy.english}</button>
+              <button className={preferences.language === "fa" ? "selected" : ""} onClick={() => update("language", "fa")}>{copy.persian}</button>
             </div>
           </SettingRow>
         </div>

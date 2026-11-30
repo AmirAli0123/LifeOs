@@ -238,55 +238,37 @@ h1 { margin: 0; font-size: clamp(22px,2.5vw,29px); letter-spacing: -1px; font-we
   }
 }
 
+/* LifeOS polish: a small, tactile language switch and calmer depth */
+.lifeos-language-fab {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 1200;
+  width: 58px;
+  height: 58px;
+  border: 1px solid rgba(167, 139, 250, .38);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--ui-text, #eeeaf8);
+  background: color-mix(in srgb, var(--ui-surface, #171725) 84%, transparent);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 10px 34px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.08);
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.lifeos-language-fab:hover { transform: translateY(-3px) scale(1.04); border-color: #a78bfa; box-shadow: 0 14px 38px rgba(139,92,246,.24); }
+.lifeos-language-fab i { height: 18px; width: 1px; background: var(--ui-border, #393449); }
+.lifeos-language-fab span { opacity: .48; transition: opacity .2s ease; }
+.lifeos-language-fab span.language-active { opacity: 1; color: #b9a2ff; }
 
-/* Personal profile and quick language control */
-.profile-edit-button {
-  width: 30px; height: 30px; display: grid; place-items: center;
-  padding: 0; border: 1px solid transparent; border-radius: 9px;
-  color: #858397; background: transparent; cursor: pointer;
-  transition: .18s ease;
-}
-.profile-edit-button:hover { color: #c8b5ff; background: #ffffff0c; border-color: #ffffff12; }
-.profile-top-button { border: 0; cursor: pointer; font-size: 14px; }
-.floating-language-switch {
-  position: fixed; right: 22px; bottom: 20px; z-index: 80;
-  width: 54px; height: 54px; display: flex; align-items: center; justify-content: center;
-  gap: 3px; padding: 0; border: 1px solid #a78bfa66; border-radius: 50%;
-  color: #aaa5bd; background: color-mix(in srgb, var(--ui-surface, #171626) 90%, transparent);
-  box-shadow: 0 8px 28px #0003, inset 0 1px #ffffff12;
-  backdrop-filter: blur(14px); cursor: pointer; font-size: 10px; font-weight: 750;
-  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
-}
-.floating-language-switch:hover { transform: translateY(-3px); border-color: #b69cff; box-shadow: 0 10px 30px #0004, 0 0 18px #9b7bea25; }
-.floating-language-switch i { width: 1px; height: 17px; background: #777187; }
-.floating-language-switch .language-active { color: #c4adff; }
-.profile-modal-backdrop {
-  position: fixed; inset: 0; z-index: 1400; display: grid; place-items: center;
-  padding: 20px; background: #05050bc4; backdrop-filter: blur(9px);
-  animation: profileFadeIn .18s ease-out;
-}
-.profile-modal {
-  width: min(100%, 420px); padding: 25px; border: 1px solid #a78bfa35;
-  border-radius: 20px; color: var(--ui-text, #f0eff8);
-  background: var(--ui-surface, #171626); box-shadow: 0 24px 80px #0007;
-  animation: profileModalIn .22s cubic-bezier(.2,.8,.2,1);
-}
-.profile-modal-heading { display: flex; align-items: center; gap: 13px; margin-bottom: 24px; }
-.profile-modal-icon { width: 42px; height: 42px; display: grid; place-items: center; flex: 0 0 auto; color: #c7b4ff; background: #9870ed22; border: 1px solid #9870ed44; border-radius: 13px; }
-.profile-modal-heading h2 { margin: 0; font-size: 18px; }
-.profile-modal-heading p { margin: 5px 0 0; color: var(--ui-muted, #89869b); font-size: 11px; }
-.profile-modal-close { margin-left: auto; width: 32px; height: 32px; display: grid; place-items: center; color: var(--ui-muted, #89869b); border: 1px solid var(--ui-border, #2b293b); border-radius: 9px; background: transparent; cursor: pointer; }
-.profile-name-label { display: block; margin-bottom: 8px; color: var(--ui-text, #f0eff8); font-size: 11px; font-weight: 650; }
-.profile-name-input { width: 100%; height: 45px; padding: 0 13px; color: var(--ui-text, #f0eff8); border: 1px solid var(--ui-border, #2b293b); border-radius: 11px; outline: none; background: var(--ui-bg, #0b0c15); font: inherit; font-size: 13px; }
-.profile-name-input:focus { border-color: #a78bfa; box-shadow: 0 0 0 3px #a78bfa20; }
-.profile-modal-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 21px; }
-.profile-modal-actions button { min-height: 39px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 14px; border-radius: 10px; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
-.profile-cancel { color: var(--ui-muted, #aaa); border: 1px solid var(--ui-border, #2b293b); background: transparent; }
-.profile-save { color: white; border: 1px solid #9672ed; background: linear-gradient(135deg,#9870ed,#6845c5); }
-.profile-save:disabled { opacity: .45; cursor: not-allowed; }
-@keyframes profileFadeIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes profileModalIn { from { opacity: 0; transform: translateY(9px) scale(.985); } to { opacity: 1; transform: none; } }
-@media (max-width: 600px) {
-  .floating-language-switch { right: 14px; bottom: 14px; width: 49px; height: 49px; }
-  .profile-modal { padding: 21px; }
-}
+.stat-card, .project-card, .panel { box-shadow: 0 12px 36px rgba(0,0,0,.10); }
+.project-card { position: relative; overflow: hidden; }
+.project-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(135deg, rgba(167,139,250,.055), transparent 48%); opacity: 0; transition: opacity .25s ease; }
+.project-card:hover::after { opacity: 1; }
+@media (max-width: 600px) { .lifeos-language-fab { width: 50px; height: 50px; right: 14px; bottom: 14px; } }

@@ -172,7 +172,14 @@ export default function CalendarPage({
   onAddTask,
 }: CalendarPageProps) {
   const today = new Date();
-  const [persian, setPersian] = useState(true);
+  const [persian, setPersian] = useState(() => {
+    try {
+      const preferences = JSON.parse(localStorage.getItem("lifeos.preferences") || "{}");
+      return preferences.calendar !== "gregorian";
+    } catch {
+      return true;
+    }
+  });
   const [viewDate, setViewDate] = useState(today);
   const [selectedDate, setSelectedDate] = useState(dateKey(today));
   const [apiEvents, setApiEvents] = useState<Record<string, ApiEvent[]>>({});

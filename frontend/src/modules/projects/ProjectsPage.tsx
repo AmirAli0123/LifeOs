@@ -68,6 +68,30 @@ function readTasks(): StoredTask[] {
 }
 
 function ProjectsPage() {
+  const fa = document.documentElement.lang === "fa";
+  const tr = (value: string) => fa ? ({
+    'Bring your work together': 'پروژه\u200cهایت را یک\u200cجا جمع کن',
+    'Organize related tasks and track progress across your projects.': 'کارهای مرتبط را سازمان\u200cدهی کن و پیشرفت پروژه\u200cهایت را ببین.',
+    'Create project': 'ساخت پروژه',
+    'projects': 'پروژه',
+    'No linked tasks yet': 'هنوز کاری به این پروژه وصل نشده',
+    'Create your first project': 'اولین پروژه‌ات را بساز',
+    'Search projects...': 'جست\u200cوجوی پروژه\u200cها...',
+    'No projects found': 'پروژه\u200cای پیدا نشد',
+    'Try a different search or create a new project.': 'عبارت دیگری جست\u200cوجو کن یا پروژه جدیدی بساز.',
+    'Edit project': 'ویرایش پروژه',
+    'Create a project': 'ساخت پروژه',
+    'Give this project a name and a little context.': 'برای پروژه\u200cات یک نام و توضیح کوتاه انتخاب کن.',
+    'Project name': 'نام پروژه',
+    'Description': 'توضیحات',
+    'Project color': 'رنگ پروژه',
+    'Cancel': 'لغو',
+    'Save changes': 'ذخیره تغییرات',
+    'Create': 'ساختن',
+    'e.g. Website redesign': 'مثلاً طراحی دوباره وب\u200cسایت',
+    'What is this project about?': 'این پروژه درباره چیست؟'
+  } as Record<string, string>)[value] || value : value;
+
   const [projects, setProjects] = useState<Project[]>(() => {
     try {
       const saved = localStorage.getItem(PROJECTS_KEY);
@@ -186,12 +210,12 @@ function ProjectsPage() {
     <section className="projects-page">
       <div className="projects-toolbar">
         <div>
-          <h2>Bring your work together</h2>
-          <p>Organize related tasks and track progress across your projects.</p>
+          <h2>{tr('Bring your work together')}</h2>
+          <p>{tr('Organize related tasks and track progress across your projects.')}</p>
         </div>
         <button className="projects-create-button" onClick={openCreate}>
           <Plus size={18} />
-          New project
+          {tr("Create project")}
         </button>
       </div>
 
@@ -200,9 +224,9 @@ function ProjectsPage() {
         <input
           value={search}
           onChange={(event) => setSearch(event.target.value)}
-          placeholder="Search projects..."
+          placeholder={tr('Search projects...')}
         />
-        <span>{filteredProjects.length} projects</span>
+        <span>{filteredProjects.length} {tr("projects")}</span>
       </div>
 
       {filteredProjects.length > 0 ? (
@@ -224,7 +248,7 @@ function ProjectsPage() {
                     <FolderKanban size={21} />
                   </div>
                   <div className="project-card-actions">
-                    <button onClick={() => openEdit(project)} aria-label={`Edit ${project.name}`} title="Edit project">
+                    <button onClick={() => openEdit(project)} aria-label={`Edit ${project.name}`} title={tr('Edit project')}>
                       <Pencil size={15} />
                     </button>
                     <button
@@ -264,7 +288,7 @@ function ProjectsPage() {
                 {projectTasks.length === 0 && (
                   <div className="project-no-tasks">
                     <Circle size={13} />
-                    No linked tasks yet
+                    {tr("No linked tasks yet")}
                   </div>
                 )}
               </article>
@@ -274,10 +298,10 @@ function ProjectsPage() {
       ) : (
         <div className="projects-empty">
           <div className="projects-empty-icon"><FolderKanban size={28} /></div>
-          <h3>No projects found</h3>
-          <p>Try a different search or create a new project.</p>
+          <h3>{tr('No projects found')}</h3>
+          <p>{tr('Try a different search or create a new project.')}</p>
           <button className="projects-create-button" onClick={openCreate}>
-            <Plus size={17} /> Create your first project
+            <Plus size={17} /> {tr("Create your first project")}
           </button>
         </div>
       )}
@@ -287,34 +311,34 @@ function ProjectsPage() {
           <div className="project-modal" onClick={(event) => event.stopPropagation()}>
             <div className="project-modal-header">
               <div>
-                <h2>{editingProject ? "Edit project" : "Create a project"}</h2>
-                <p>Give this project a name and a little context.</p>
+                <h2>{editingProject ? tr("Edit project") : tr("Create a project") }</h2>
+                <p>{tr('Give this project a name and a little context.')}</p>
               </div>
               <button onClick={closeEditor} aria-label="Close editor"><X size={20} /></button>
             </div>
 
             <label className="project-field">
-              <span>Project name</span>
+              <span>{tr('Project name')}</span>
               <input
                 value={name}
                 onChange={(event) => setName(event.target.value)}
-                placeholder="e.g. Website redesign"
+                placeholder={tr('e.g. Website redesign')}
                 autoFocus
               />
             </label>
 
             <label className="project-field">
-              <span>Description</span>
+              <span>{tr('Description')}</span>
               <textarea
                 value={description}
                 onChange={(event) => setDescription(event.target.value)}
-                placeholder="What is this project about?"
+                placeholder={tr('What is this project about?')}
                 rows={4}
               />
             </label>
 
             <div className="project-field">
-              <span>Project color</span>
+              <span>{tr('Project color')}</span>
               <div className="project-color-options">
                 {projectColors.map((option) => (
                   <button
@@ -330,7 +354,7 @@ function ProjectsPage() {
             </div>
 
             <div className="project-modal-footer">
-              <button className="project-cancel-button" onClick={closeEditor}>Cancel</button>
+              <button className="project-cancel-button" onClick={closeEditor}>{tr('Cancel')}</button>
               <button className="projects-create-button" onClick={saveProject}>
                 <Save size={16} />
                 Save project

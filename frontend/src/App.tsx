@@ -24,8 +24,6 @@ import {
   Zap,
   Menu,
   X,
-  UserRound,
-  Save,
 } from "lucide-react";
 import "./App.css";
 import "./LocalizationTheme.css";
@@ -93,36 +91,67 @@ const navigation = [
 
 function App() {
   const [activePage, setActivePage] = useState("Dashboard");
-  const [language, setLanguage] = useState<"en" | "fa">(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem("lifeos.preferences") || "{}");
-      return saved.language === "fa" ? "fa" : "en";
-    } catch { return "en"; }
-  });
-  const [profileName, setProfileName] = useState(() => localStorage.getItem("lifeos.profile.name") || "AmirAli");
-  const [profileDraft, setProfileDraft] = useState(profileName);
-  const [profileOpen, setProfileOpen] = useState(false);
-  const fa = language === "fa";
+  const [currentTime, setCurrentTime] = useState(() => new Date());
+  useEffect(() => {
+    const timer = window.setInterval(() => setCurrentTime(new Date()), 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
+  const [language, setLanguage] = useState<"en" | "fa">(() =>
+    localStorage.getItem("lifeos.preferences")
+      ? (JSON.parse(localStorage.getItem("lifeos.preferences") || "{}").language === "fa" ? "fa" : "en")
+      : "en"
+  );
 
-  function changeLanguage(next: "en" | "fa") {
+  const translations: Record<string, string> = {
+    "Dashboard": "داشبورد", "My Tasks": "کارهای من", "Calendar": "تقویم", "Projects": "پروژه‌ها", "Notes": "یادداشت‌ها", "Settings": "تنظیمات",
+    "Good morning": "صبح بخیر", "Good afternoon": "ظهر بخیر", "Good evening": "عصر بخیر",
+    "Here's what's happening with your life today.": "این هم نمای کلی کارها و برنامه‌های امروزت.",
+    "Your Dashboard overview.": "نمای کلی فضای شخصی تو.", "Your My Tasks overview.": "مدیریت و پیگیری کارهایت.", "Your Projects overview.": "پروژه‌ها و مسیر پیشرفتت.", "Your Notes overview.": "یادداشت‌ها و ایده‌هایت.", "Your Settings overview.": "تنظیمات فضای شخصی‌ات.",
+    "WORKSPACE": "فضای کاری", "PREFERENCES": "ترجیحات", "My Workspace": "فضای کار من", "Personal space": "فضای شخصی", "Personal account": "حساب شخصی",
+    "Your productivity journey": "مسیر بهره‌وری تو", "Small steps make big things happen.": "قدم‌های کوچک، تغییرهای بزرگ می‌سازند.", "of today's tasks completed": "از کارهای امروز انجام شده",
+    "Search anything...": "جست‌وجو...", "Total tasks": "مجموع کارها", "tasks": "کار", "Active list": "فهرست فعال", "Today's workload": "برنامه امروز",
+    "Completed": "انجام‌شده", "Completion rate": "درصد تکمیل", "In progress": "در حال انجام", "Keep going": "ادامه بده", "You've got this": "از پسش برمیای",
+    "Focus streak": "روزهای تمرکز", "days": "روز", "On fire!": "عالی پیش می‌ری!", "Consistency wins": "تداوم نتیجه می‌ده",
+    "Today's tasks": "کارهای امروز", "Stay focused and get things done.": "متمرکز بمون و کارهات رو به انجام برسون.", "All": "همه", "High": "زیاد", "Medium": "متوسط", "Low": "کم",
+    "No tasks found. Add a new one!": "کاری پیدا نشد. یک کار جدید اضافه کن!", "View all tasks": "مشاهده همه کارها", "Daily progress": "پیشرفت روزانه", "Your effort, visualized.": "نمایی از تلاش امروزت.",
+    "Remaining": "باقی‌مانده", "Every small step counts. Keep it up!": "هر قدم کوچکی ارزشمنده؛ ادامه بده!", "Amazing! You completed everything!": "فوق‌العاده‌ست! همه کارها رو انجام دادی!",
+    "Recent projects": "پروژه‌های اخیر", "Your active work, all in one place.": "همه کارهای فعالت، یک‌جا.", "View all": "مشاهده همه", "PERSONAL DEVELOPMENT": "رشد فردی", "EDUCATION": "آموزش", "PERSONAL": "شخصی",
+    "Your personal operating system.": "سیستم‌عامل شخصی تو.", "Learn something new every day.": "هر روز چیز تازه‌ای یاد بگیر.", "Make your ideas happen.": "ایده‌هات رو به واقعیت تبدیل کن.", "Progress": "پیشرفت", "One system. Your entire life.": "یک سیستم؛ تمام زندگی تو.", "Made with": "ساخته‌شده با",
+    "Add new task": "افزودن کار جدید", "All your tasks": "تمام کارهای تو", "Manage your daily workload and stay organized.": "برنامه روزانه‌ات رو مدیریت و منظم نگه دار.", "Task manager": "مدیریت کارها", "total tasks": "مجموع کارها", "completed": "انجام‌شده", "No tasks found.": "کاری پیدا نشد.",
+    "PLAN SOMETHING GREAT": "برای اتفاق‌های خوب برنامه‌ریزی کن", "Create a task": "ساخت کار جدید", "Small steps. Big progress.": "قدم‌های کوچک؛ پیشرفت بزرگ.", "Task name": "عنوان کار", "What do you want to get done?": "چه کاری می‌خوای انجام بدی؟", "Project": "پروژه", "Choose a project": "انتخاب پروژه", "No projects yet": "هنوز پروژه‌ای نیست", "Create a project first, then select it here.": "اول یک پروژه بساز و بعد اینجا انتخابش کن.", "Choose where this task belongs.": "مشخص کن این کار مربوط به کدام پروژه است.", "Due date": "تاریخ انجام", "Priority": "اولویت", "Due time": "زمان انجام", "(optional)": "(اختیاری)", "Cancel": "لغو", "Create task": "ساخت کار",
+    "Workspace": "فضای کاری", "Notifications": "اعلان‌ها", "for better days.": "برای روزهای بهتر.", "tasks total": "کار در مجموع", "total tasks ·": "کار در مجموع ·", "No linked tasks yet": "هنوز کاری به این پروژه وصل نشده", "Create your first project": "اولین پروژه‌ات را بساز", "Create your first note": "اولین یادداشتت را بساز", "New project": "پروژه جدید", "New note": "یادداشت جدید"
+  };
+  const tr = (value: string) => language === "fa" ? (translations[value] || value) : value;
+
+  useEffect(() => {
+    const syncLanguage = () => {
+      const prefs = JSON.parse(localStorage.getItem("lifeos.preferences") || "{}");
+      setLanguage(prefs.language === "fa" ? "fa" : "en");
+    };
+    window.addEventListener("lifeos-language-change", syncLanguage);
+    return () => window.removeEventListener("lifeos-language-change", syncLanguage);
+  }, []);
+
+  function toggleLanguage() {
+    const next = language === "fa" ? "en" : "fa";
     setLanguage(next);
+    const current = JSON.parse(localStorage.getItem("lifeos.preferences") || "{}");
+    const updated = { theme: "dark", weekStart: "saturday", calendar: "jalali", notifications: true, taskReminders: true, compactMode: false, reduceMotion: false, ...current, language: next };
+    localStorage.setItem("lifeos.preferences", JSON.stringify(updated));
     document.documentElement.lang = next;
     document.documentElement.dir = next === "fa" ? "rtl" : "ltr";
-    try {
-      const saved = JSON.parse(localStorage.getItem("lifeos.preferences") || "{}");
-      localStorage.setItem("lifeos.preferences", JSON.stringify({ ...saved, language: next }));
-    } catch {
-      localStorage.setItem("lifeos.preferences", JSON.stringify({ language: next }));
-    }
+    window.dispatchEvent(new Event("lifeos-language-change"));
   }
 
-  function saveProfile() {
-    const nextName = profileDraft.trim();
-    if (!nextName) return;
-    setProfileName(nextName);
-    localStorage.setItem("lifeos.profile.name", nextName);
-    setProfileOpen(false);
-  }
+  const now = currentTime;
+  const savedPreferences = JSON.parse(localStorage.getItem("lifeos.preferences") || "{}");
+  const dateLocale = language === "fa"
+    ? (savedPreferences.calendar === "gregorian" ? "fa-IR-u-ca-gregory" : "fa-IR-u-ca-persian")
+    : "en-US";
+  const dateLabel = new Intl.DateTimeFormat(dateLocale, {
+    weekday: "long", year: "numeric", month: "long", day: "numeric"
+  }).format(now);
+  const greeting = now.getHours() < 12 ? tr("Good morning") : now.getHours() < 17 ? tr("Good afternoon") : tr("Good evening");
 
   const [tasks, setTasks] = useState<Task[]>(() => {
     try {
@@ -167,14 +196,14 @@ function App() {
       if (!saved) return;
       const preferences = JSON.parse(saved);
       document.documentElement.dataset.theme = preferences.theme === "light" ? "light" : "dark";
-      document.documentElement.lang = language;
-      document.documentElement.dir = language === "fa" ? "rtl" : "ltr";
+      document.documentElement.lang = preferences.language === "fa" ? "fa" : "en";
+      document.documentElement.dir = preferences.language === "fa" ? "rtl" : "ltr";
       document.documentElement.dataset.compact = String(Boolean(preferences.compactMode));
       document.documentElement.dataset.reduceMotion = String(Boolean(preferences.reduceMotion));
     } catch {
       document.documentElement.dataset.theme = "dark";
     }
-  }, [language]);
+  }, []);
 
   const completed = tasks.filter((task) => task.done).length;
   const progress = tasks.length
@@ -268,10 +297,10 @@ function saveTask() {
   setIsTaskModalOpen(false);
 }
 
-  const pageTitle =
-    activePage === "Dashboard"
-      ? `${fa ? "عصر بخیر" : "Good evening"}, ${profileName}`
-      : activePage;
+  const savedName = localStorage.getItem("lifeos.profile.name") || "AmirAli";
+  const pageTitle = activePage === "Dashboard"
+      ? `${greeting}, ${savedName}`
+      : tr(activePage);
 
   return (
     <div className="app-shell">
@@ -294,17 +323,17 @@ function saveTask() {
         </div>
 
         <div className="workspace">
-          <div className="workspace-avatar">{profileName.charAt(0).toUpperCase()}</div>
+          <div className="workspace-avatar">A</div>
 
           <div className="workspace-info">
-            <strong>{fa ? "فضای کاری من" : "My Workspace"}</strong>
-            <span>{fa ? "فضای شخصی" : "Personal space"}</span>
+            <strong>{tr("My Workspace")}</strong>
+            <span>{tr("Personal space")}</span>
           </div>
 
           <ChevronDown size={16} className="muted-icon" />
         </div>
 
-        <div className="nav-label">{fa ? "فضای کاری" : "WORKSPACE"}</div>
+        <div className="nav-label">{tr("WORKSPACE")}</div>
 
         <nav className="main-nav">
           {navigation.map(({ label, icon: Icon }) => (
@@ -319,7 +348,7 @@ function saveTask() {
               }}
             >
               <Icon size={19} />
-              <span>{fa ? (({ Dashboard: "داشبورد", "My Tasks": "وظایف من", Calendar: "تقویم", Projects: "پروژه‌ها", Notes: "یادداشت‌ها" } as Record<string, string>)[label] || label) : label}</span>
+              <span>{tr(label)}</span>
 
               {label === "My Tasks" && (
                 <span className="nav-count">
@@ -330,7 +359,7 @@ function saveTask() {
           ))}
         </nav>
 
-        <div className="nav-label tools-label">{fa ? "ترجیحات" : "PREFERENCES"}</div>
+        <div className="nav-label tools-label">{tr("PREFERENCES")}</div>
 
         <button
           className={`nav-item ${
@@ -339,7 +368,7 @@ function saveTask() {
           onClick={() => setActivePage("Settings")}
         >
           <Settings size={19} />
-          <span>{fa ? "تنظیمات" : "Settings"}</span>
+          <span>{tr("Settings")}</span>
         </button>
 
         <div className="sidebar-bottom">
@@ -348,28 +377,28 @@ function saveTask() {
               <Flame size={18} />
             </div>
 
-            <strong>{fa ? "مسیر بهره‌وری تو" : "Your productivity journey"}</strong>
+            <strong>{tr("Your productivity journey")}</strong>
 
-            <p>{fa ? "قدم‌های کوچک، اتفاق‌های بزرگ می‌سازند." : "Small steps make big things happen."}</p>
+            <p>{tr("Small steps make big things happen.")}</p>
 
             <div className="upgrade-progress">
               <span style={{ width: `${progress}%` }} />
             </div>
 
             <small>
-              {progress}% {fa ? 'از کارهای امروز انجام شده' : "of today's tasks completed"}
+              {progress}% {tr("of today's tasks completed")}
             </small>
           </div>
 
           <div className="profile">
-            <div className="profile-avatar">{profileName.charAt(0).toUpperCase()}</div>
+            <div className="profile-avatar">A</div>
 
             <div className="profile-info">
-              <strong>{profileName}</strong>
-              <span>{fa ? "حساب شخصی" : "Personal account"}</span>
+              <strong>{savedName}</strong>
+              <span>{tr("Personal account")}</span>
             </div>
 
-            <button className="profile-edit-button" aria-label={fa ? "ویرایش پروفایل" : "Edit profile"} onClick={() => { setProfileDraft(profileName); setProfileOpen(true); }}><MoreHorizontal size={20} /></button>
+            <MoreHorizontal size={20} className="muted-icon" />
           </div>
         </div>
       </aside>
@@ -392,7 +421,7 @@ function saveTask() {
           </button>
 
           <div className="breadcrumb">
-            Workspace <span>/</span> <strong>{activePage}</strong>
+            {tr("Workspace")} <span>/</span> <strong>{tr(activePage)}</strong>
           </div>
 
           <div className="topbar-actions">
@@ -402,7 +431,7 @@ function saveTask() {
               <input
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search anything..."
+                placeholder={tr("Search anything...")}
               />
 
               <kbd>⌘ K</kbd>
@@ -416,7 +445,7 @@ function saveTask() {
               <i />
             </button>
 
-            <button className="top-avatar profile-top-button" onClick={() => { setProfileDraft(profileName); setProfileOpen(true); }} aria-label="Open profile">{profileName.charAt(0).toUpperCase()}</button>
+            <div className="top-avatar">A</div>
           </div>
         </header>
 
@@ -424,16 +453,14 @@ function saveTask() {
           {activePage !== "Calendar" && (
           <section className="welcome-row">
             <div>
-              <div className="date-label">
-                SUNDAY, NOVEMBER 29, 2026
-              </div>
+              <div className="date-label">{dateLabel}</div>
 
               <h1>{pageTitle}</h1>
 
               <p className="subtitle">
                 {activePage === "Dashboard"
-                  ? "Here's what's happening with your life today."
-                  : `Your ${activePage.toLowerCase()} overview.`}
+                  ? tr("Here's what's happening with your life today.")
+                  : tr(`Your ${activePage} overview.`)}
               </p>
             </div>
 
@@ -441,7 +468,7 @@ function saveTask() {
               activePage === "My Tasks") && (
               <button className="primary-button" onClick={() => addTask()}>
                 <Plus size={18} />
-                Add new task
+                {tr("Add new task")}
               </button>
             )}
           </section>
@@ -453,7 +480,7 @@ function saveTask() {
               <section className="stats-grid">
                 <div className="stat-card">
                   <div className="stat-top">
-                    <span>Total tasks</span>
+                    <span>{tr("Total tasks")}</span>
                     <div className="stat-icon purple">
                       <CheckSquare size={19} />
                     </div>
@@ -461,7 +488,7 @@ function saveTask() {
 
                   <div className="stat-number">
                     {tasks.length}
-                    <span className="stat-unit"> tasks</span>
+                    <span className="stat-unit"> {tr("tasks")}</span>
                   </div>
 
                   <div className="stat-foot">
@@ -469,13 +496,13 @@ function saveTask() {
                       <ArrowUpRight size={14} />
                       Active list
                     </span>
-                    <span>Today's workload</span>
+                    <span>{tr("Today's workload")}</span>
                   </div>
                 </div>
 
                 <div className="stat-card">
                   <div className="stat-top">
-                    <span>Completed</span>
+                    <span>{tr("Completed")}</span>
                     <div className="stat-icon green">
                       <CircleCheck size={19} />
                     </div>
@@ -483,7 +510,7 @@ function saveTask() {
 
                   <div className="stat-number">
                     {completed}
-                    <span className="stat-unit"> tasks</span>
+                    <span className="stat-unit"> {tr("tasks")}</span>
                   </div>
 
                   <div className="stat-foot">
@@ -491,13 +518,13 @@ function saveTask() {
                       <ArrowUpRight size={14} />
                       {progress}%
                     </span>
-                    <span>Completion rate</span>
+                    <span>{tr("Completion rate")}</span>
                   </div>
                 </div>
 
                 <div className="stat-card">
                   <div className="stat-top">
-                    <span>In progress</span>
+                    <span>{tr("In progress")}</span>
                     <div className="stat-icon blue">
                       <Clock3 size={19} />
                     </div>
@@ -505,30 +532,30 @@ function saveTask() {
 
                   <div className="stat-number">
                     {tasks.length - completed}
-                    <span className="stat-unit"> tasks</span>
+                    <span className="stat-unit"> {tr("tasks")}</span>
                   </div>
 
                   <div className="stat-foot">
-                    <span className="stat-neutral">Keep going</span>
-                    <span>You've got this</span>
+                    <span className="stat-neutral">{tr("Keep going")}</span>
+                    <span>{tr("You've got this")}</span>
                   </div>
                 </div>
 
                 <div className="stat-card">
                   <div className="stat-top">
-                    <span>Focus streak</span>
+                    <span>{tr("Focus streak")}</span>
                     <div className="stat-icon orange">
                       <Flame size={19} />
                     </div>
                   </div>
 
                   <div className="stat-number">
-                    7<span className="stat-unit"> days</span>
+                    7<span className="stat-unit"> {tr("days")}</span>
                   </div>
 
                   <div className="stat-foot">
-                    <span className="stat-positive">On fire!</span>
-                    <span>Consistency wins</span>
+                    <span className="stat-positive">{tr("On fire!")}</span>
+                    <span>{tr("Consistency wins")}</span>
                   </div>
                 </div>
               </section>
@@ -537,8 +564,8 @@ function saveTask() {
                 <div className="panel tasks-panel">
                   <div className="panel-heading">
                     <div>
-                      <h2>Today's tasks</h2>
-                      <p>Stay focused and get things done.</p>
+                      <h2>{tr("Today's tasks")}</h2>
+                      <p>{tr("Stay focused and get things done.")}</p>
                     </div>
 
                     <button className="more-button">
@@ -556,7 +583,7 @@ function saveTask() {
                             filter === item ? "filter-active" : ""
                           }
                         >
-                          {item}
+                          {tr(item)}
                         </button>
                       )
                     )}
@@ -596,13 +623,13 @@ function saveTask() {
                           <span
                             className={`priority priority-${task.priority.toLowerCase()}`}
                           >
-                            {task.priority}
+                            {tr(task.priority)}
                           </span>
                         </div>
                       ))
                     ) : (
                       <div className="empty-state">
-                        No tasks found. Add a new one!
+                        {tr("No tasks found. Add a new one!")}
                       </div>
                     )}
                   </div>
@@ -611,15 +638,15 @@ function saveTask() {
                     className="view-all-button"
                     onClick={() => setActivePage("My Tasks")}
                   >
-                    View all tasks <ArrowUpRight size={16} />
+                    {tr("View all tasks")} <ArrowUpRight size={16} />
                   </button>
                 </div>
 
                 <div className="panel progress-panel">
                   <div className="panel-heading">
                     <div>
-                      <h2>Daily progress</h2>
-                      <p>Your effort, visualized.</p>
+                      <h2>{tr("Daily progress")}</h2>
+                      <p>{tr("Your effort, visualized.")}</p>
                     </div>
 
                     <button className="more-button">
@@ -637,20 +664,20 @@ function saveTask() {
                   >
                     <div className="progress-circle-inner">
                       <strong>{progress}%</strong>
-                      <span>Completed</span>
+                      <span>{tr("Completed")}</span>
                     </div>
                   </div>
 
                   <div className="progress-legend">
                     <div>
                       <span className="legend-dot purple-dot" />
-                      Completed
+                      {tr("Completed")}
                       <strong>{completed}</strong>
                     </div>
 
                     <div>
                       <span className="legend-dot gray-dot" />
-                      Remaining
+                      {tr("Remaining")}
                       <strong>{tasks.length - completed}</strong>
                     </div>
                   </div>
@@ -669,15 +696,15 @@ function saveTask() {
               <section className="projects-section">
                 <div className="panel-heading">
                   <div>
-                    <h2>Recent projects</h2>
-                    <p>Your active work, all in one place.</p>
+                    <h2>{tr("Recent projects")}</h2>
+                    <p>{tr("Your active work, all in one place.")}</p>
                   </div>
 
                   <button
                     className="text-button"
                     onClick={() => setActivePage("Projects")}
                   >
-                    View all <ArrowUpRight size={15} />
+                    {tr("View all")} <ArrowUpRight size={15} />
                   </button>
                 </div>
 
@@ -698,7 +725,7 @@ function saveTask() {
 
                     <div className="project-progress">
                       <div>
-                        <span>Progress</span>
+                        <span>{tr("Progress")}</span>
                         <strong>35%</strong>
                       </div>
                       <div className="bar">
@@ -721,7 +748,7 @@ function saveTask() {
 
                     <div className="project-progress">
                       <div>
-                        <span>Progress</span>
+                        <span>{tr("Progress")}</span>
                         <strong>60%</strong>
                       </div>
                       <div className="bar">
@@ -744,7 +771,7 @@ function saveTask() {
 
                     <div className="project-progress">
                       <div>
-                        <span>Progress</span>
+                        <span>{tr("Progress")}</span>
                         <strong>20%</strong>
                       </div>
                       <div className="bar">
@@ -756,8 +783,8 @@ function saveTask() {
               </section>
 
               <footer className="footer">
-                <span>LifeOS © 2026</span>
-                <span>One system. Your entire life.</span>
+                <span>LifeOS © {now.getFullYear()}</span>
+                <span>{tr("One system. Your entire life.")}</span>
                 <span>
                   Made with <span className="heart">♥</span> for better days.
                 </span>
@@ -769,16 +796,16 @@ function saveTask() {
           {activePage === "My Tasks" && (
             <section className="workspace-page">
               <div className="page-intro">
-                <h2>All your tasks</h2>
+                <h2>{tr("All your tasks")}</h2>
                 <p>
-                  Manage your daily workload and stay organized.
+                  {tr("Manage your daily workload and stay organized.")}
                 </p>
               </div>
 
               <div className="panel">
                 <div className="panel-heading">
                   <div>
-                    <h2>Task manager</h2>
+                    <h2>{tr("Task manager")}</h2>
                     <p>
                       {tasks.length} total tasks · {completed} completed
                     </p>
@@ -795,7 +822,7 @@ function saveTask() {
                           filter === item ? "filter-active" : ""
                         }
                       >
-                        {item}
+                        {tr(item)}
                       </button>
                     )
                   )}
@@ -830,13 +857,13 @@ function saveTask() {
                       <span
                         className={`priority priority-${task.priority.toLowerCase()}`}
                       >
-                        {task.priority}
+                        {tr(task.priority)}
                       </span>
                     </div>
                   ))
                 ) : (
                   <div className="empty-state">
-                    No tasks found.
+                    {tr("No tasks found.")}
                   </div>
                 )}
               </div>
@@ -860,51 +887,9 @@ function saveTask() {
         
 
           {/* SETTINGS */}
-          {activePage === "Settings" && <SettingsPage language={language} onLanguageChange={changeLanguage} />}
+          {activePage === "Settings" && <SettingsPage />}
         </div>
       </main>
-
-      <button
-        className="floating-language-switch"
-        onClick={() => changeLanguage(fa ? "en" : "fa")}
-        aria-label={fa ? "Switch to English" : "تغییر زبان به فارسی"}
-        title={fa ? "Switch to English" : "تغییر زبان به فارسی"}
-      >
-        <span className={fa ? "language-active" : ""}>Fa</span>
-        <i />
-        <span className={!fa ? "language-active" : ""}>En</span>
-      </button>
-
-      {profileOpen && (
-        <div className="profile-modal-backdrop" onMouseDown={(event) => {
-          if (event.target === event.currentTarget) setProfileOpen(false);
-        }}>
-          <section className="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
-            <div className="profile-modal-heading">
-              <div className="profile-modal-icon"><UserRound size={20} /></div>
-              <div>
-                <h2 id="profile-modal-title">{fa ? "پروفایل من" : "Your profile"}</h2>
-                <p>{fa ? "اسم نمایشی خودت را انتخاب کن." : "Choose the name shown across LifeOS."}</p>
-              </div>
-              <button className="profile-modal-close" onClick={() => setProfileOpen(false)} aria-label="Close"><X size={18} /></button>
-            </div>
-            <label className="profile-name-label">{fa ? "نام نمایشی" : "Display name"}</label>
-            <input
-              className="profile-name-input"
-              autoFocus
-              maxLength={32}
-              value={profileDraft}
-              onChange={(event) => setProfileDraft(event.target.value)}
-              onKeyDown={(event) => { if (event.key === "Enter") saveProfile(); }}
-              placeholder={fa ? "اسم خودت را وارد کن" : "Enter your name"}
-            />
-            <div className="profile-modal-actions">
-              <button className="profile-cancel" onClick={() => setProfileOpen(false)}>{fa ? "لغو" : "Cancel"}</button>
-              <button className="profile-save" onClick={saveProfile} disabled={!profileDraft.trim()}><Save size={15} />{fa ? "ذخیره" : "Save profile"}</button>
-            </div>
-          </section>
-        </div>
-      )}
 
       {/* New Task Modal */}
       {isTaskModalOpen && (
@@ -929,9 +914,9 @@ function saveTask() {
               <div className="task-modal-heading">
                 <span className="task-modal-icon"><Plus size={18} /></span>
                 <div>
-                  <span className="task-modal-eyebrow">PLAN SOMETHING GREAT</span>
-                  <h2 id="task-modal-title">Create a task</h2>
-                  <p>Small steps. Big progress.</p>
+                  <span className="task-modal-eyebrow">{tr("PLAN SOMETHING GREAT")}</span>
+                  <h2 id="task-modal-title">{tr("Create a task")}</h2>
+                  <p>{tr("Small steps. Big progress.")}</p>
                 </div>
               </div>
               <button
@@ -949,13 +934,13 @@ function saveTask() {
 
             <div className="task-modal-body">
               <label className="task-modal-field">
-                <span className="task-field-label">Task name</span>
+                <span className="task-field-label">{tr("Task name")}</span>
                 <input
                   className="task-title-input"
                   autoFocus
                   value={taskTitle}
                   onChange={(event) => setTaskTitle(event.target.value)}
-                  placeholder="What do you want to get done?"
+                  placeholder={tr("What do you want to get done?")}
                   onKeyDown={(event) => {
                     if (event.key === "Enter") saveTask();
                     if (event.key === "Escape") {
@@ -967,7 +952,7 @@ function saveTask() {
               </label>
 
               <div className="task-modal-field task-project-field">
-                <span className="task-field-label">Project</span>
+                <span className="task-field-label">{tr("Project")}</span>
                 <div className="task-project-picker">
                   <button
                     type="button"
@@ -987,7 +972,7 @@ function saveTask() {
                             style={{ backgroundColor: selected?.color || "#9b7cff" }}
                           />
                           <span className="task-project-selected-name">
-                            {selected?.name || "Choose a project"}
+                            {selected?.name || tr("Choose a project")}
                           </span>
                         </>
                       );
@@ -1003,8 +988,8 @@ function saveTask() {
                       {availableProjects.length === 0 ? (
                         <div className="task-project-empty">
                           <FolderKanban size={20} />
-                          <strong>No projects yet</strong>
-                          <span>Create a project first, then select it here.</span>
+                          <strong>{tr("No projects yet")}</strong>
+                          <span>{tr("Create a project first, then select it here.")}</span>
                         </div>
                       ) : (
                         availableProjects.map((project) => (
@@ -1035,11 +1020,11 @@ function saveTask() {
                     </div>
                   )}
                 </div>
-                <span className="task-field-hint">Choose where this task belongs.</span>
+                <span className="task-field-hint">{tr("Choose where this task belongs.")}</span>
               </div>
 
               <label className="task-modal-field">
-                <span className="task-field-label">Due date</span>
+                <span className="task-field-label">{tr("Due date")}</span>
                 <div className="task-time-wrap">
                   <CalendarDays size={17} />
                   <input
@@ -1051,7 +1036,7 @@ function saveTask() {
               </label>
 
               <div className="task-modal-field">
-                <span className="task-field-label">Priority</span>
+                <span className="task-field-label">{tr("Priority")}</span>
                 <div className="task-priority-options">
                   {(["Low", "Medium", "High"] as const).map((priority) => (
                     <button
@@ -1070,7 +1055,7 @@ function saveTask() {
               </div>
 
               <label className="task-modal-field">
-                <span className="task-field-label">Due time <span className="task-optional">(optional)</span></span>
+                <span className="task-field-label">{tr("Due time")} <span className="task-optional">{tr("(optional)")}</span></span>
                 <div className="task-time-wrap">
                   <Clock3 size={17} />
                   <input
@@ -1091,7 +1076,7 @@ function saveTask() {
                   setIsTaskModalOpen(false);
                 }}
               >
-                Cancel
+                {tr("Cancel")}
               </button>
               <button
                 type="button"
@@ -1100,12 +1085,23 @@ function saveTask() {
                 disabled={!taskTitle.trim() || availableProjects.length === 0}
               >
                 <Plus size={17} />
-                Create task
+                {tr("Create task")}
               </button>
             </footer>
           </section>
         </div>
       )}
+      <button
+        type="button"
+        className="lifeos-language-fab"
+        onClick={toggleLanguage}
+        aria-label={language === "fa" ? "Switch to English" : "تغییر زبان به فارسی"}
+        title={language === "fa" ? "English" : "فارسی"}
+      >
+        <span className={language === "fa" ? "language-active" : ""}>Fa</span>
+        <i />
+        <span className={language === "en" ? "language-active" : ""}>En</span>
+      </button>
     </div>
   );
 }

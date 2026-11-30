@@ -42,6 +42,31 @@ const starterNotes: Note[] = [
 ];
 
 function NotesPage() {
+  const fa = document.documentElement.lang === "fa";
+  const tr = (value: string) => fa ? ({
+    'Your personal knowledge base': 'پایگاه دانش شخصی تو',
+    'Capture ideas, save thoughts and keep everything organized.': 'ایده\u200cهایت را ثبت کن، افکارت را نگه دار و همه\u200cچیز را مرتب کن.',
+    'Create note': 'یادداشت جدید',
+    'Create your first note': 'اولین یادداشتت را بساز',
+    'Search your notes...': 'جست\u200cوجو در یادداشت\u200cها...',
+    'No notes found': 'یادداشتی پیدا نشد',
+    'Try another search or create a new note.': 'عبارت دیگری جست\u200cوجو کن یا یادداشت تازه\u200cای بساز.',
+    'Edit note': 'ویرایش یادداشت',
+    'Create a note': 'ساخت یادداشت',
+    "Write down what's on your mind.": 'هر چیزی در ذهنت هست بنویس.',
+    'Give your note a title...': 'برای یادداشتت عنوانی بنویس...',
+    'Start writing...': 'شروع به نوشتن کن...',
+    'Cancel': 'لغو',
+    'Save note': 'ذخیره یادداشت',
+    'Title': 'عنوان',
+    'Content': 'متن',
+    'Category': 'دسته\u200cبندی',
+    'Important': 'مهم',
+    'Ideas': 'ایده\u200cها',
+    'Work': 'کار',
+    'Personal': 'شخصی'
+  } as Record<string, string>)[value] || value : value;
+
   const [notes, setNotes] = useState<Note[]>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -151,13 +176,13 @@ function NotesPage() {
     <section className="notes-page">
       <div className="notes-toolbar">
         <div>
-          <h2>Your personal knowledge base</h2>
-          <p>Capture ideas, save thoughts and keep everything organized.</p>
+          <h2>{tr('Your personal knowledge base')}</h2>
+          <p>{tr('Capture ideas, save thoughts and keep everything organized.')}</p>
         </div>
 
         <button className="notes-create-button" onClick={openCreate}>
           <Plus size={18} />
-          New note
+          {tr("Create note")}
         </button>
       </div>
 
@@ -166,7 +191,7 @@ function NotesPage() {
         <input
           value={search}
           onChange={(event) => setSearch(event.target.value)}
-          placeholder="Search your notes..."
+          placeholder={tr('Search your notes...')}
         />
         <span>{filteredNotes.length} notes</span>
       </div>
@@ -181,8 +206,8 @@ function NotesPage() {
                 <div className="note-actions">
                   <button
                     onClick={() => openEdit(note)}
-                    aria-label="Edit note"
-                    title="Edit note"
+                    aria-label={tr('Edit note')}
+                    title={tr('Edit note')}
                   >
                     <Pencil size={15} />
                   </button>
@@ -216,10 +241,10 @@ function NotesPage() {
           <div className="notes-empty-icon">
             <StickyNote size={28} />
           </div>
-          <h3>No notes found</h3>
-          <p>Try another search or create a new note.</p>
+          <h3>{tr('No notes found')}</h3>
+          <p>{tr('Try another search or create a new note.')}</p>
           <button className="notes-create-button" onClick={openCreate}>
-            <Plus size={17} /> Create your first note
+            <Plus size={17} /> {tr("Create your first note")}
           </button>
         </div>
       )}
@@ -232,8 +257,8 @@ function NotesPage() {
           >
             <div className="note-modal-header">
               <div>
-                <h2>{editingNote ? "Edit note" : "Create a note"}</h2>
-                <p>Write down what's on your mind.</p>
+                <h2>{editingNote ? tr("Edit note") : tr("Create a note") }</h2>
+                <p>{tr("Write down what's on your mind.")}</p>
               </div>
 
               <button onClick={closeEditor} aria-label="Close editor">
@@ -242,42 +267,42 @@ function NotesPage() {
             </div>
 
             <label className="note-field">
-              <span>Title</span>
+              <span>{tr('Title')}</span>
               <input
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
-                placeholder="Give your note a title..."
+                placeholder={tr('Give your note a title...')}
                 autoFocus
               />
             </label>
 
             <label className="note-field">
-              <span>Category</span>
+              <span>{tr('Category')}</span>
               <select
                 value={tag}
                 onChange={(event) => setTag(event.target.value)}
               >
-                <option>Personal</option>
-                <option>Ideas</option>
+                <option>{tr('Personal')}</option>
+                <option>{tr('Ideas')}</option>
                 <option>Study</option>
-                <option>Work</option>
-                <option>Important</option>
+                <option>{tr('Work')}</option>
+                <option>{tr('Important')}</option>
               </select>
             </label>
 
             <label className="note-field">
-              <span>Content</span>
+              <span>{tr('Content')}</span>
               <textarea
                 value={content}
                 onChange={(event) => setContent(event.target.value)}
-                placeholder="Start writing..."
+                placeholder={tr('Start writing...')}
                 rows={8}
               />
             </label>
 
             <div className="note-modal-footer">
               <button className="note-cancel-button" onClick={closeEditor}>
-                Cancel
+                {tr("Cancel")}
               </button>
 
               <button className="notes-create-button" onClick={saveNote}>
