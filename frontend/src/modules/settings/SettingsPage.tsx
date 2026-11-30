@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import {
   Sun, Moon, Languages, CalendarDays, Bell, Database,
-  Download, RotateCcw, Check, Monitor, ShieldCheck,
+  Download, RotateCcw, Check, Monitor, ShieldCheck, UserRound,
 } from "lucide-react";
 import "./SettingsPage.css";
 
@@ -74,7 +74,13 @@ function SettingRow({
   );
 }
 
-export default function SettingsPage() {
+export default function SettingsPage({
+  profileName,
+  onProfileNameChange,
+}: {
+  profileName: string;
+  onProfileNameChange: (name: string) => void;
+}) {
   const [preferences, setPreferences] = useState<Preferences>(readPreferences);
   const [savedLabel, setSavedLabel] = useState(false);
 
@@ -91,6 +97,9 @@ export default function SettingsPage() {
     eyebrow: "PERSONALIZE YOUR WORKSPACE",
     title: "تنظیمات",
     subtitle: "محیط LifeOS را مطابق سلیقه‌ات تنظیم کن.",
+    profile: "پروفایل",
+    profileDesc: "نامی که در فضای کاری نمایش داده می‌شود.",
+    displayName: "نام نمایشی",
     appearance: "ظاهر برنامه",
     appearanceDesc: "رنگ‌ها و نحوه نمایش محیط کار",
     theme: "پوسته",
@@ -138,6 +147,9 @@ export default function SettingsPage() {
     eyebrow: "PERSONALIZE YOUR WORKSPACE",
     title: "Settings",
     subtitle: "Make LifeOS feel the way you work best.",
+    profile: "Profile",
+    profileDesc: "The name shown across your workspace.",
+    displayName: "Display name",
     appearance: "Appearance",
     appearanceDesc: "Colors and visual preferences",
     theme: "Theme",
@@ -193,6 +205,7 @@ export default function SettingsPage() {
       "lifeos.projects",
       "lifeos.notes",
       "lifeos.calendar.events",
+      "lifeos.profile.name",
       STORAGE_KEY,
     ];
     const backup: Record<string, unknown> = {
@@ -234,6 +247,33 @@ export default function SettingsPage() {
           <Check size={14} /> {savedLabel ? copy.saved : " "}
         </span>
       </header>
+
+      <section className="settings-section">
+        <div className="settings-section-heading">
+          <span className="settings-section-icon"><UserRound size={17} /></span>
+          <div><h2>{copy.profile}</h2><p>{copy.profileDesc}</p></div>
+        </div>
+        <div className="settings-card">
+          <div className="setting-row">
+            <div className="setting-row-icon"><UserRound size={18} /></div>
+            <div className="setting-row-copy">
+              <strong>{copy.displayName}</strong>
+              <span>{copy.profileDesc}</span>
+            </div>
+            <div className="setting-row-control">
+              <input
+                className="settings-profile-input"
+                type="text"
+                value={profileName}
+                maxLength={32}
+                aria-label={copy.displayName}
+                onChange={(event) => onProfileNameChange(event.target.value)}
+                onBlur={() => onProfileNameChange(profileName.trim() || "AmirAli")}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section className="settings-section">
         <div className="settings-section-heading">

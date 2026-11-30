@@ -131,3 +131,22 @@ html[data-reduce-motion="true"] *::after { animation-duration:.01ms !important; 
   .settings-rtl .setting-row-control { padding-left:0; padding-right:42px; }
   .settings-intro h1 { font-size:23px; }
 }
+
+.settings-profile-input {
+  width: min(220px, 42vw);
+  min-height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--settings-border, #39334d);
+  border-radius: 8px;
+  outline: none;
+  color: var(--settings-heading, #e9e5f4);
+  background: var(--settings-control-bg, #1a1927);
+  font: inherit;
+  font-size: 11px;
+  text-align: start;
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+.settings-profile-input:focus {
+  border-color: #9270ce;
+  box-shadow: 0 0 0 3px #9270ce22;
+}

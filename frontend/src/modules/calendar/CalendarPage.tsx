@@ -28,6 +28,7 @@ type Task = {
 type CalendarPageProps = {
   tasks: Task[];
   onToggleTask: (id: number) => void;
+  onEditTask: (task: Task) => void;
   onAddTask: (date: string) => void;
 };
 
@@ -169,6 +170,7 @@ function eventMatchesDate(event: PersonalEvent, key: string) {
 export default function CalendarPage({
   tasks,
   onToggleTask,
+  onEditTask,
   onAddTask,
 }: CalendarPageProps) {
   const today = new Date();
@@ -515,6 +517,7 @@ export default function CalendarPage({
                   <span className={`agenda-priority priority-${task.priority.toLowerCase()}`}>
                     {task.priority}
                   </span>
+                  <button className="agenda-edit-task" onClick={() => onEditTask(task)} aria-label={persian ? "ویرایش تسک" : "Edit task"} title={persian ? "ویرایش تسک" : "Edit task"}>✎</button>
                 </div>
               )) : (
               <div className="agenda-empty">

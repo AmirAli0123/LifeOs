@@ -146,3 +146,6 @@
   .calendar-day { min-height: 58px; padding: 5px 3px; }
   .calendar-event-label { display: none; }
 }
+
+.agenda-edit-task { flex: 0 0 auto; border: 0; background: transparent; color: #9b8acb; cursor: pointer; font-size: 17px; padding: 2px 5px; border-radius: 6px; }
+.agenda-edit-task:hover { background: rgba(155,124,255,.12); color: #c2b4ff; }

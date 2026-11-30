@@ -56,7 +56,7 @@ const copy = {
     tasks: "tasks",
     days: "days",
     completedOf: "completed out of",
-    dataNote: "Analytics are calculated from your LifeOS tasks stored in this browser. Completion history starts when you mark tasks complete from this version onward.",
+    dataNote: "Period totals use task due dates; completion activity uses recorded completion timestamps. Older completed tasks without a completion timestamp appear in period totals only when their due date falls in the selected period.",
     monday: "Mon",
     tuesday: "Tue",
     wednesday: "Wed",
@@ -98,7 +98,7 @@ const copy = {
     tasks: "کار",
     days: "روز",
     completedOf: "تکمیل‌شده از",
-    dataNote: "آمار از تسک‌های ذخیره‌شده LifeOS در همین مرورگر محاسبه می‌شود. ثبت تاریخچه تکمیل از زمانی شروع می‌شود که در این نسخه کارها را انجام‌شده علامت بزنی.",
+    dataNote: "مجموع کارها بر اساس تاریخ سررسید و روند تکمیل بر اساس زمان ثبت‌شده تکمیل محاسبه می‌شود. کارهای قدیمی فاقد زمان تکمیل فقط در صورتی در آمار بازه می‌آیند که تاریخ سررسیدشان داخل همان بازه باشد.",
     monday: "دوشنبه",
     tuesday: "سه‌شنبه",
     wednesday: "چهارشنبه",
@@ -177,10 +177,19 @@ function AnalyticsPage({ tasks, language }: { tasks: AnalyticsTask[]; language: 
   }).length;
 
   const delta = periodCompletions.length - previousCompletions;
-  const completionRate = tasks.length ? Math.round((completedTasks.length / tasks.length) * 100) : 0;
+  const rangeStartKey = dateKey(range.start);
+  const rangeEndKey = dateKey(range.end);
+  const periodTasks = tasks.filter((task) => {
+    if (!task.date) return false;
+    return task.date >= rangeStartKey && task.date <= rangeEndKey;
+  });
+  const periodCompletedTasks = periodTasks.filter((task) => task.done);
+  const completionRate = periodTasks.length
+    ? Math.round((periodCompletedTasks.length / periodTasks.length) * 100)
+    : 0;
   const activeDayKeys = new Set(periodCompletions.map((task) => dateKey(new Date(task.completedAt!))));
   const projectCounts = Object.entries(
-    completedTasks.reduce<Record<string, number>>((result, task) => {
+    periodCompletions.reduce<Record<string, number>>((result, task) => {
       result[task.project || (fa ? "بدون پروژه" : "Unassigned")] =
         (result[task.project || (fa ? "بدون پروژه" : "Unassigned")] || 0) + 1;
       return result;
@@ -243,8 +252,8 @@ function AnalyticsPage({ tasks, language }: { tasks: AnalyticsTask[]; language: 
         <article className="analytics-stat-card accent-violet">
           <div className="analytics-stat-icon"><CheckCircle2 size={19} /></div>
           <span>{t.completed}</span>
-          <strong>{number(completedTasks.length)}</strong>
-          <small>{number(tasks.length)} {t.completedOf} {t.total.toLowerCase()}</small>
+          <strong>{number(periodCompletions.length)}</strong>
+          <small>{number(periodTasks.length)} {t.completedOf} {t.total.toLowerCase()}</small>
         </article>
         <article className="analytics-stat-card accent-blue">
           <div className="analytics-stat-icon"><Target size={19} /></div>

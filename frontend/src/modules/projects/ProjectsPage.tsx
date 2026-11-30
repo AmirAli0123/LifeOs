@@ -30,7 +30,6 @@ type StoredTask = {
 };
 
 const PROJECTS_KEY = "lifeos.projects";
-const TASKS_KEY = "lifeos.tasks";
 
 const starterProjects: Project[] = [
   {
@@ -58,16 +57,8 @@ const starterProjects: Project[] = [
 
 const projectColors = ["#9b7cff", "#55a6ff", "#42c99a", "#f0a34a", "#ed7095"];
 
-function readTasks(): StoredTask[] {
-  try {
-    const raw = localStorage.getItem(TASKS_KEY);
-    return raw ? (JSON.parse(raw) as StoredTask[]) : [];
-  } catch {
-    return [];
-  }
-}
 
-function ProjectsPage() {
+function ProjectsPage({ tasks }: { tasks: StoredTask[] }) {
   const fa = document.documentElement.lang === "fa";
   const tr = (value: string) => fa ? ({
     'Bring your work together': 'پروژه\u200cهایت را یک\u200cجا جمع کن',
@@ -101,7 +92,6 @@ function ProjectsPage() {
     }
   });
 
-  const [tasks] = useState<StoredTask[]>(readTasks);
   const [search, setSearch] = useState("");
   const [isEditorOpen, setIsEditorOpen] = useState(false);
   const [editingProject, setEditingProject] = useState<Project | null>(null);
