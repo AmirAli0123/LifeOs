@@ -24,6 +24,8 @@ import {
   Zap,
   Menu,
   X,
+  UserRound,
+  Save,
 } from "lucide-react";
 import "./App.css";
 import "./LocalizationTheme.css";
@@ -91,6 +93,36 @@ const navigation = [
 
 function App() {
   const [activePage, setActivePage] = useState("Dashboard");
+  const [language, setLanguage] = useState<"en" | "fa">(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("lifeos.preferences") || "{}");
+      return saved.language === "fa" ? "fa" : "en";
+    } catch { return "en"; }
+  });
+  const [profileName, setProfileName] = useState(() => localStorage.getItem("lifeos.profile.name") || "AmirAli");
+  const [profileDraft, setProfileDraft] = useState(profileName);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const fa = language === "fa";
+
+  function changeLanguage(next: "en" | "fa") {
+    setLanguage(next);
+    document.documentElement.lang = next;
+    document.documentElement.dir = next === "fa" ? "rtl" : "ltr";
+    try {
+      const saved = JSON.parse(localStorage.getItem("lifeos.preferences") || "{}");
+      localStorage.setItem("lifeos.preferences", JSON.stringify({ ...saved, language: next }));
+    } catch {
+      localStorage.setItem("lifeos.preferences", JSON.stringify({ language: next }));
+    }
+  }
+
+  function saveProfile() {
+    const nextName = profileDraft.trim();
+    if (!nextName) return;
+    setProfileName(nextName);
+    localStorage.setItem("lifeos.profile.name", nextName);
+    setProfileOpen(false);
+  }
 
   const [tasks, setTasks] = useState<Task[]>(() => {
     try {
@@ -135,14 +167,14 @@ function App() {
       if (!saved) return;
       const preferences = JSON.parse(saved);
       document.documentElement.dataset.theme = preferences.theme === "light" ? "light" : "dark";
-      document.documentElement.lang = preferences.language === "fa" ? "fa" : "en";
-      document.documentElement.dir = preferences.language === "fa" ? "rtl" : "ltr";
+      document.documentElement.lang = language;
+      document.documentElement.dir = language === "fa" ? "rtl" : "ltr";
       document.documentElement.dataset.compact = String(Boolean(preferences.compactMode));
       document.documentElement.dataset.reduceMotion = String(Boolean(preferences.reduceMotion));
     } catch {
       document.documentElement.dataset.theme = "dark";
     }
-  }, []);
+  }, [language]);
 
   const completed = tasks.filter((task) => task.done).length;
   const progress = tasks.length
@@ -238,7 +270,7 @@ function saveTask() {
 
   const pageTitle =
     activePage === "Dashboard"
-      ? "Good evening, AmirAli"
+      ? `${fa ? "عصر بخیر" : "Good evening"}, ${profileName}`
       : activePage;
 
   return (
@@ -262,17 +294,17 @@ function saveTask() {
         </div>
 
         <div className="workspace">
-          <div className="workspace-avatar">A</div>
+          <div className="workspace-avatar">{profileName.charAt(0).toUpperCase()}</div>
 
           <div className="workspace-info">
-            <strong>My Workspace</strong>
-            <span>Personal space</span>
+            <strong>{fa ? "فضای کاری من" : "My Workspace"}</strong>
+            <span>{fa ? "فضای شخصی" : "Personal space"}</span>
           </div>
 
           <ChevronDown size={16} className="muted-icon" />
         </div>
 
-        <div className="nav-label">WORKSPACE</div>
+        <div className="nav-label">{fa ? "فضای کاری" : "WORKSPACE"}</div>
 
         <nav className="main-nav">
           {navigation.map(({ label, icon: Icon }) => (
@@ -287,7 +319,7 @@ function saveTask() {
               }}
             >
               <Icon size={19} />
-              <span>{label}</span>
+              <span>{fa ? (({ Dashboard: "داشبورد", "My Tasks": "وظایف من", Calendar: "تقویم", Projects: "پروژه‌ها", Notes: "یادداشت‌ها" } as Record<string, string>)[label] || label) : label}</span>
 
               {label === "My Tasks" && (
                 <span className="nav-count">
@@ -298,7 +330,7 @@ function saveTask() {
           ))}
         </nav>
 
-        <div className="nav-label tools-label">PREFERENCES</div>
+        <div className="nav-label tools-label">{fa ? "ترجیحات" : "PREFERENCES"}</div>
 
         <button
           className={`nav-item ${
@@ -307,7 +339,7 @@ function saveTask() {
           onClick={() => setActivePage("Settings")}
         >
           <Settings size={19} />
-          <span>Settings</span>
+          <span>{fa ? "تنظیمات" : "Settings"}</span>
         </button>
 
         <div className="sidebar-bottom">
@@ -316,28 +348,28 @@ function saveTask() {
               <Flame size={18} />
             </div>
 
-            <strong>Your productivity journey</strong>
+            <strong>{fa ? "مسیر بهره‌وری تو" : "Your productivity journey"}</strong>
 
-            <p>Small steps make big things happen.</p>
+            <p>{fa ? "قدم‌های کوچک، اتفاق‌های بزرگ می‌سازند." : "Small steps make big things happen."}</p>
 
             <div className="upgrade-progress">
               <span style={{ width: `${progress}%` }} />
             </div>
 
             <small>
-              {progress}% of today's tasks completed
+              {progress}% {fa ? 'از کارهای امروز انجام شده' : "of today's tasks completed"}
             </small>
           </div>
 
           <div className="profile">
-            <div className="profile-avatar">A</div>
+            <div className="profile-avatar">{profileName.charAt(0).toUpperCase()}</div>
 
             <div className="profile-info">
-              <strong>AmirAli</strong>
-              <span>Personal account</span>
+              <strong>{profileName}</strong>
+              <span>{fa ? "حساب شخصی" : "Personal account"}</span>
             </div>
 
-            <MoreHorizontal size={20} className="muted-icon" />
+            <button className="profile-edit-button" aria-label={fa ? "ویرایش پروفایل" : "Edit profile"} onClick={() => { setProfileDraft(profileName); setProfileOpen(true); }}><MoreHorizontal size={20} /></button>
           </div>
         </div>
       </aside>
@@ -384,7 +416,7 @@ function saveTask() {
               <i />
             </button>
 
-            <div className="top-avatar">A</div>
+            <button className="top-avatar profile-top-button" onClick={() => { setProfileDraft(profileName); setProfileOpen(true); }} aria-label="Open profile">{profileName.charAt(0).toUpperCase()}</button>
           </div>
         </header>
 
@@ -828,9 +860,51 @@ function saveTask() {
         
 
           {/* SETTINGS */}
-          {activePage === "Settings" && <SettingsPage />}
+          {activePage === "Settings" && <SettingsPage language={language} onLanguageChange={changeLanguage} />}
         </div>
       </main>
+
+      <button
+        className="floating-language-switch"
+        onClick={() => changeLanguage(fa ? "en" : "fa")}
+        aria-label={fa ? "Switch to English" : "تغییر زبان به فارسی"}
+        title={fa ? "Switch to English" : "تغییر زبان به فارسی"}
+      >
+        <span className={fa ? "language-active" : ""}>Fa</span>
+        <i />
+        <span className={!fa ? "language-active" : ""}>En</span>
+      </button>
+
+      {profileOpen && (
+        <div className="profile-modal-backdrop" onMouseDown={(event) => {
+          if (event.target === event.currentTarget) setProfileOpen(false);
+        }}>
+          <section className="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+            <div className="profile-modal-heading">
+              <div className="profile-modal-icon"><UserRound size={20} /></div>
+              <div>
+                <h2 id="profile-modal-title">{fa ? "پروفایل من" : "Your profile"}</h2>
+                <p>{fa ? "اسم نمایشی خودت را انتخاب کن." : "Choose the name shown across LifeOS."}</p>
+              </div>
+              <button className="profile-modal-close" onClick={() => setProfileOpen(false)} aria-label="Close"><X size={18} /></button>
+            </div>
+            <label className="profile-name-label">{fa ? "نام نمایشی" : "Display name"}</label>
+            <input
+              className="profile-name-input"
+              autoFocus
+              maxLength={32}
+              value={profileDraft}
+              onChange={(event) => setProfileDraft(event.target.value)}
+              onKeyDown={(event) => { if (event.key === "Enter") saveProfile(); }}
+              placeholder={fa ? "اسم خودت را وارد کن" : "Enter your name"}
+            />
+            <div className="profile-modal-actions">
+              <button className="profile-cancel" onClick={() => setProfileOpen(false)}>{fa ? "لغو" : "Cancel"}</button>
+              <button className="profile-save" onClick={saveProfile} disabled={!profileDraft.trim()}><Save size={15} />{fa ? "ذخیره" : "Save profile"}</button>
+            </div>
+          </section>
+        </div>
+      )}
 
       {/* New Task Modal */}
       {isTaskModalOpen && (
