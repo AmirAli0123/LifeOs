@@ -2,6 +2,7 @@ import ProjectsPage from "./modules/projects/ProjectsPage";
 import NotesPage from "./modules/notes/NotesPage";
 import CalendarPage from "./modules/calendar/CalendarPage";
 import SettingsPage from "./modules/settings/SettingsPage";
+import AnalyticsPage from "./modules/analytics/AnalyticsPage";
 import { useEffect, useMemo, useState } from "react";
 import type { CSSProperties } from "react";
 import {
@@ -11,6 +12,7 @@ import {
   FolderKanban,
   StickyNote,
   Settings,
+  ChartNoAxesCombined,
   Search,
   Bell,
   Plus,
@@ -38,6 +40,7 @@ type Task = {
   date?: string;
   priority: "High" | "Medium" | "Low";
   done: boolean;
+  completedAt?: string;
 };
 
 type ProjectOption = {
@@ -87,6 +90,7 @@ const navigation = [
   { label: "Calendar", icon: CalendarDays },
   { label: "Projects", icon: FolderKanban },
   { label: "Notes", icon: StickyNote },
+  { label: "Analytics", icon: ChartNoAxesCombined },
 ];
 
 function App() {
@@ -103,10 +107,10 @@ function App() {
   );
 
   const translations: Record<string, string> = {
-    "Dashboard": "داشبورد", "My Tasks": "کارهای من", "Calendar": "تقویم", "Projects": "پروژه‌ها", "Notes": "یادداشت‌ها", "Settings": "تنظیمات",
+    "Dashboard": "داشبورد", "My Tasks": "کارهای من", "Calendar": "تقویم", "Projects": "پروژه‌ها", "Notes": "یادداشت‌ها", "Analytics": "تحلیل عملکرد", "Settings": "تنظیمات",
     "Good morning": "صبح بخیر", "Good afternoon": "ظهر بخیر", "Good evening": "عصر بخیر",
     "Here's what's happening with your life today.": "این هم نمای کلی کارها و برنامه‌های امروزت.",
-    "Your Dashboard overview.": "نمای کلی فضای شخصی تو.", "Your My Tasks overview.": "مدیریت و پیگیری کارهایت.", "Your Projects overview.": "پروژه‌ها و مسیر پیشرفتت.", "Your Notes overview.": "یادداشت‌ها و ایده‌هایت.", "Your Settings overview.": "تنظیمات فضای شخصی‌ات.",
+    "Your Dashboard overview.": "نمای کلی فضای شخصی تو.", "Your My Tasks overview.": "مدیریت و پیگیری کارهایت.", "Your Projects overview.": "پروژه‌ها و مسیر پیشرفتت.", "Your Notes overview.": "یادداشت‌ها و ایده‌هایت.", "Your Analytics overview.": "آمار و روند پیشرفتت را بررسی کن.", "Your Settings overview.": "تنظیمات فضای شخصی‌ات.",
     "WORKSPACE": "فضای کاری", "PREFERENCES": "ترجیحات", "My Workspace": "فضای کار من", "Personal space": "فضای شخصی", "Personal account": "حساب شخصی",
     "Your productivity journey": "مسیر بهره‌وری تو", "Small steps make big things happen.": "قدم‌های کوچک، تغییرهای بزرگ می‌سازند.", "of today's tasks completed": "از کارهای امروز انجام شده",
     "Search anything...": "جست‌وجو...", "Total tasks": "مجموع کارها", "tasks": "کار", "Active list": "فهرست فعال", "Today's workload": "برنامه امروز",
@@ -228,7 +232,13 @@ function App() {
   function toggleTask(id: number) {
     setTasks((current) =>
       current.map((task) =>
-        task.id === id ? { ...task, done: !task.done } : task
+        task.id === id
+          ? {
+              ...task,
+              done: !task.done,
+              completedAt: task.done ? undefined : new Date().toISOString(),
+            }
+          : task
       )
     );
   }
@@ -877,6 +887,11 @@ function saveTask() {
               onToggleTask={toggleTask}
               onAddTask={(date) => addTask(date)}
             />
+          )}
+
+          {/* ANALYTICS */}
+          {activePage === "Analytics" && (
+            <AnalyticsPage tasks={tasks} language={language} />
           )}
 
           {/* PROJECTS */}
